@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReservaUPTC · Reserva de espacios universitarios</title>
+  <meta name="description" content="Sistema de reserva de salas, laboratorios y auditorios" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <!-- Pantalla de autenticación -->
+  <section id="vista-auth" class="auth" hidden>
+    <div class="auth__brand">
+      <div class="brand brand--lg"><span class="brand__mark">R</span> ReservaUPTC</div>
+      <h1>Reserva salas, laboratorios y auditorios en segundos.</h1>
+      <p>Consulta disponibilidad en tiempo real, evita cruces de horario y gestiona tus reservas desde cualquier dispositivo.</p>
+      <ul class="auth__features">
+        <li><span>✓</span> Disponibilidad por franjas horarias</li>
+        <li><span>✓</span> Aprobación de espacios especiales</li>
+        <li><span>✓</span> Historial y cancelación de reservas</li>
+      </ul>
+    </div>
+    <div class="auth__panel">
+      <div class="card auth__card">
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-auth-tab="login" role="tab">Iniciar sesión</button>
+          <button class="tab" data-auth-tab="registro" role="tab">Crear cuenta</button>
+        </div>
+
+        <form id="form-login" class="form" novalidate>
+          <label class="field">Correo institucional
+            <input name="email" type="email" autocomplete="username" required placeholder="nombre@uptc.edu.co" />
+          </label>
+          <label class="field">Contraseña
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="btn btn--primary btn--block" type="submit">Entrar</button>
+          <div class="demo-creds">
+            <p>Cuentas de demostración</p>
+            <button type="button" class="chip" data-demo="estudiante">Estudiante</button>
+            <button type="button" class="chip" data-demo="admin">Administrador</button>
+          </div>
+        </form>
+
+        <form id="form-registro" class="form" novalidate hidden>
+          <label class="field">Nombre completo
+            <input name="nombre" required minlength="3" autocomplete="name" />
+          </label>
+          <label class="field">Correo
+            <input name="email" type="email" required autocomplete="email" />
+          </label>
+          <label class="field">Contraseña
+            <input name="password" type="password" required minlength="8" autocomplete="new-password" />
+            <small>Mínimo 8 caracteres con letras y números.</small>
+          </label>
+          <button class="btn btn--primary btn--block" type="submit">Crear cuenta</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aplicación -->
+  <div id="vista-app" hidden>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#/espacios"><span class="brand__mark">R</span> ReservaUPTC</a>
+        <nav class="nav" id="nav"></nav>
+        <div class="user">
+          <span class="user__avatar" id="user-avatar"></span>
+          <div class="user__info">
+            <strong id="user-nombre"></strong>
+            <small id="user-rol"></small>
+          </div>
+          <button class="btn btn--ghost btn--sm" id="btn-salir">Salir</button>
+        </div>
+      </div>
+    </header>
+    <main class="main" id="main"></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>

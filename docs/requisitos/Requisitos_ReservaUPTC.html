@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>ReservaUPTC — Requisitos funcionales y variables de calidad</title>
+<style>
+  @page { size: Letter; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1b2236; font-size: 10pt; line-height: 1.45; margin: 0; }
+  h1, h2, h3 { margin: 0; line-height: 1.2; }
+  h2 { font-size: 15pt; color: #1f2a44; margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 2.5px solid #f5b400; break-after: avoid; }
+  h3 { font-size: 11.5pt; color: #1f2a44; margin: 14px 0 6px; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  .muted { color: #5a637a; }
+
+  /* Portada */
+  .cover { background: #1f2a44; color: #fff; border-radius: 10px; padding: 26px 28px; margin-bottom: 16px; }
+  .cover .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13pt; }
+  .cover .mark { width: 30px; height: 30px; border-radius: 8px; background: #f5b400; color: #1f2a44; display: grid; place-items: center; font-weight: 800; }
+  .cover h1 { font-size: 22pt; margin: 16px 0 6px; letter-spacing: -.01em; }
+  .cover .sub { color: #c9d1e6; font-size: 11pt; }
+  .info { width: 100%; border-collapse: collapse; margin: 0 0 6px; font-size: 9.5pt; }
+  .info td { border: 1px solid #d9dde8; padding: 5px 9px; }
+  .info td:first-child { background: #f5f6fa; font-weight: 700; width: 30%; }
+
+  /* Tablas */
+  table.t { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 4px 0 10px; }
+  table.t th { background: #1f2a44; color: #fff; text-align: left; padding: 6px 7px; font-weight: 600; }
+  table.t td { border-bottom: 1px solid #e3e6ee; padding: 6px 7px; vertical-align: top; }
+  table.t tr { break-inside: avoid; }
+  table.t tbody tr:nth-child(even) td { background: #fafbfd; }
+  .id { font-weight: 800; color: #1f2a44; white-space: nowrap; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.3pt; background: #eef0f5; padding: 1px 4px; border-radius: 3px; }
+  .tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 1px 7px; border-radius: 9px; white-space: nowrap; }
+  .alta { background: #fdecea; color: #b03224; }
+  .media { background: #fff4dc; color: #9a5d00; }
+  .user { background: #e8f0ff; color: #2b55b5; }
+  .admin { background: #f1e9ff; color: #6b3fc2; }
+  .all { background: #e6f6f7; color: #13777f; }
+
+  /* Fichas de calidad */
+  .rc { border: 1px solid #d9dde8; border-left: 5px solid #1f2a44; border-radius: 8px; padding: 9px 12px; margin: 0 0 9px; break-inside: avoid; }
+  .rc h4 { margin: 0 0 6px; font-size: 10.5pt; display: flex; justify-content: space-between; gap: 10px; }
+  .rc .stmt { margin: 0 0 7px; font-size: 9.6pt; font-weight: 600; color: #1b2236; background: #fffaeb; border: 1px solid #f0dc9a; border-radius: 6px; padding: 5px 9px; }
+  .rc h4 small { font-weight: 600; color: #5a637a; font-size: 8.5pt; }
+  .rc .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; font-size: 8.8pt; }
+  .rc .grid div b { color: #1f2a44; }
+  .rc .impl { margin-top: 6px; font-size: 8.8pt; background: #f5f6fa; border-radius: 6px; padding: 6px 9px; }
+  .seg { border-left-color: #c0392b; } .int { border-left-color: #1f8a5b; } .dis { border-left-color: #b85c00; }
+  .usa { border-left-color: #2b55b5; } .man { border-left-color: #13777f; } .ren { border-left-color: #6b3fc2; } .por { border-left-color: #7a839c; }
+
+  .note { background: #fffaeb; border: 1px solid #f0dc9a; border-radius: 8px; padding: 8px 12px; font-size: 9pt; margin: 6px 0 10px; }
+  .pb { break-before: page; }
+  ul { margin: 0 0 8px; padding-left: 18px; }
+  li { margin-bottom: 2px; }
+  .foot { margin-top: 18px; font-size: 8pt; color: #7a839c; text-align: center; border-top: 1px solid #e3e6ee; padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="brand"><span class="mark">R</span> ReservaUPTC</div>
+  <h1>Requisitos funcionales y variables de calidad</h1>
+  <div class="sub">Sistema web de reserva de salas, laboratorios y auditorios universitarios</div>
+</div>
+
+<table class="info">
+  <tr><td>Curso</td><td>Electiva II (60) – 8108277</td></tr>
+  <tr><td>Actividad</td><td>Proyecto final · Periodo académico II-2026</td></tr>
+  <tr><td>Integrantes</td><td>Rafael Cristancho · Samuel Rocha</td></tr>
+  <tr><td>Aplicación desplegada</td><td><code>https://reservauptc.vercel.app</code></td></tr>
+  <tr><td>Stack</td><td>HTML/CSS/JavaScript · Node.js 22 + Express 5 · PostgreSQL (Neon) · Vercel</td></tr>
+</table>
+
+<h2>1. Contexto del problema</h2>
+<p>En la universidad las salas de estudio, laboratorios y auditorios se reservan por correo, en planillas o de forma presencial. Esto provoca <b>cruces de horario</b>, <b>falta de visibilidad</b> de los espacios libres, <b>aprobaciones lentas</b> sin trazabilidad y <b>ausencia de datos de uso</b>. ReservaUPTC permite consultar la disponibilidad por franjas horarias, reservar, aprobar o rechazar solicitudes y obtener estadísticas, todo desde una aplicación web en la nube.</p>
+
+<h3>Actores</h3>
+<table class="t">
+  <thead><tr><th style="width:22%">Actor</th><th>Descripción</th></tr></thead>
+  <tbody>
+    <tr><td class="id">Usuario</td><td>Estudiante o docente. Se registra, consulta espacios y disponibilidad, crea y cancela sus reservas.</td></tr>
+    <tr><td class="id">Administrador</td><td>Gestiona el catálogo de espacios, aprueba o rechaza solicitudes, cancela cualquier reserva y consulta estadísticas.</td></tr>
+  </tbody>
+</table>
+
+<h3>Reglas de negocio</h3>
+<table class="t">
+  <thead><tr><th style="width:9%">ID</th><th>Regla</th></tr></thead>
+  <tbody>
+    <tr><td class="id">RN-01</td><td>El sistema debe permitir reservas solo entre las 06:00 y las 22:00, en bloques de 1 hora.</td></tr>
+    <tr><td class="id">RN-02</td><td>El sistema debe limitar la duración de cada reserva a un máximo de 4 horas.</td></tr>
+    <tr><td class="id">RN-03</td><td>El sistema debe rechazar reservas en fechas u horas pasadas o con más de 60 días de anticipación.</td></tr>
+    <tr><td class="id">RN-04</td><td>El sistema debe impedir que dos reservas activas (PENDIENTE o APROBADA) del mismo espacio se solapen en horario.</td></tr>
+    <tr><td class="id">RN-05</td><td>El sistema debe rechazar las reservas cuyo número de asistentes supere la capacidad del espacio.</td></tr>
+    <tr><td class="id">RN-06</td><td>El sistema debe crear la reserva en estado PENDIENTE si el espacio requiere aprobación, y en estado APROBADA si no la requiere.</td></tr>
+    <tr><td class="id">RN-07</td><td>El sistema debe limitar a 5 las reservas activas a futuro de cada usuario (sin límite para el administrador).</td></tr>
+    <tr><td class="id">RN-08</td><td>El sistema debe permitir cancelar una reserva solo a su dueño o a un administrador, y únicamente antes de que inicie.</td></tr>
+    <tr><td class="id">RN-09</td><td>El sistema debe exigir un motivo de al menos 5 caracteres al rechazar una reserva.</td></tr>
+    <tr><td class="id">RN-10</td><td>El sistema debe desactivar los espacios en lugar de eliminarlos (borrado lógico), para conservar el historial.</td></tr>
+  </tbody>
+</table>
+
+<!-- ======================= REQUISITOS FUNCIONALES ======================= -->
+<h2>2. Requisitos funcionales</h2>
+<p class="muted">Cada requisito se enuncia como "El sistema debe…" e indica el actor, su prioridad, el servicio REST que lo implementa y el criterio de aceptación con el que se verifica.</p>
+
+<table class="t">
+  <thead>
+    <tr><th style="width:7%">ID</th><th style="width:32%">Requisito</th><th style="width:11%">Actor</th><th style="width:8%">Prioridad</th><th style="width:18%">Endpoint</th><th>Criterio de aceptación</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="id">RF-01</td><td>El sistema debe permitir que un usuario se <b>registre</b> con nombre, correo y contraseña.</td><td><span class="tag user">Usuario</span></td><td><span class="tag alta">Alta</span></td><td><code>POST /api/auth/register</code></td><td>Crea la cuenta con rol USUARIO y devuelve un token. Correo repetido → 409; datos inválidos → 400 con el detalle.</td></tr>
+    <tr><td class="id">RF-02</td><td>El sistema debe permitir a los usuarios <b>iniciar sesión</b> con correo y contraseña y entregarles un token de acceso.</td><td><span class="tag all">Todos</span></td><td><span class="tag alta">Alta</span></td><td><code>POST /api/auth/login</code></td><td>Con credenciales válidas devuelve un JWT y los datos del usuario; si no, 401 "Credenciales inválidas".</td></tr>
+    <tr><td class="id">RF-03</td><td>El sistema debe permitir al usuario autenticado <b>consultar los datos de su perfil</b>.</td><td><span class="tag all">Todos</span></td><td><span class="tag media">Media</span></td><td><code>GET /api/auth/me</code></td><td>Devuelve nombre, correo y rol, nunca la contraseña.</td></tr>
+    <tr><td class="id">RF-04</td><td>El sistema debe <b>listar los espacios activos</b> y permitir filtrarlos por texto, tipo y capacidad mínima.</td><td><span class="tag all">Todos</span></td><td><span class="tag alta">Alta</span></td><td><code>GET /api/espacios</code></td><td>Muestra solo los espacios activos que cumplen los filtros.</td></tr>
+    <tr><td class="id">RF-05</td><td>El sistema debe <b>mostrar la disponibilidad</b> de un espacio en una fecha, por franjas de una hora.</td><td><span class="tag all">Todos</span></td><td><span class="tag alta">Alta</span></td><td><code>GET /api/espacios/:id/ disponibilidad?fecha=</code></td><td>Cada franja de 06:00 a 22:00 aparece como LIBRE, OCUPADA, PENDIENTE o NO_DISPONIBLE (ya pasó).</td></tr>
+    <tr><td class="id">RF-06</td><td>El sistema debe permitir al usuario <b>crear una reserva</b> indicando espacio, fecha, hora de inicio y fin, asistentes y motivo.</td><td><span class="tag user">Usuario</span></td><td><span class="tag alta">Alta</span></td><td><code>POST /api/reservas</code></td><td>Valida RN-01 a RN-07. Si cumple, responde 201 con estado APROBADA o PENDIENTE; si hay cruce → 409; si una regla falla → 400 con la lista de errores.</td></tr>
+    <tr><td class="id">RF-07</td><td>El sistema debe permitir al usuario <b>consultar sus reservas</b> próximas y su historial.</td><td><span class="tag user">Usuario</span></td><td><span class="tag alta">Alta</span></td><td><code>GET /api/reservas/mias</code></td><td>Devuelve solo las reservas del usuario autenticado, con estado y observación.</td></tr>
+    <tr><td class="id">RF-08</td><td>El sistema debe permitir <b>cancelar una reserva</b> activa a su dueño o a un administrador.</td><td><span class="tag user">Usuario</span> <span class="tag admin">Admin</span></td><td><span class="tag alta">Alta</span></td><td><code>PATCH /api/reservas/:id/ cancelar</code></td><td>Pasa a CANCELADA y libera el horario. Si no es el dueño → 403; si ya inició → 409.</td></tr>
+    <tr><td class="id">RF-09</td><td>El sistema debe permitir al administrador <b>crear, editar y desactivar espacios</b>.</td><td><span class="tag admin">Admin</span></td><td><span class="tag alta">Alta</span></td><td><code>POST / PUT / DELETE /api/espacios</code></td><td>Valida nombre único, tipo, capacidad y ubicación. Desactivar es un borrado lógico (RN-10). Un usuario normal recibe 403.</td></tr>
+    <tr><td class="id">RF-10</td><td>El sistema debe permitir al administrador <b>listar todas las reservas</b> y filtrarlas por estado, fecha o espacio.</td><td><span class="tag admin">Admin</span></td><td><span class="tag media">Media</span></td><td><code>GET /api/reservas</code></td><td>Devuelve las reservas de todos los usuarios con los datos del solicitante.</td></tr>
+    <tr><td class="id">RF-11</td><td>El sistema debe permitir al administrador <b>aprobar o rechazar</b>, indicando un motivo, las reservas pendientes.</td><td><span class="tag admin">Admin</span></td><td><span class="tag alta">Alta</span></td><td><code>PATCH /api/reservas/:id/ aprobar · rechazar</code></td><td>Solo sobre reservas PENDIENTE (si no → 409). El rechazo exige motivo (RN-09), que el usuario ve en su historial.</td></tr>
+    <tr><td class="id">RF-12</td><td>El sistema debe mostrar al administrador <b>estadísticas de uso</b>: reservas por estado y horas reservadas por espacio.</td><td><span class="tag admin">Admin</span></td><td><span class="tag media">Media</span></td><td><code>GET /api/reservas/ estadisticas</code></td><td>Muestra el total de reservas por estado y las horas reservadas por espacio.</td></tr>
+  </tbody>
+</table>
+
+<h3>Trazabilidad: requisito → caso de uso → evidencia</h3>
+<table class="t">
+  <thead><tr><th style="width:16%">Requisitos</th><th style="width:30%">Caso de uso</th><th>Evidencia en la GUI / pruebas automáticas</th></tr></thead>
+  <tbody>
+    <tr><td class="id">RF-01, RF-02, RF-03</td><td>CU-01 Registrarse · CU-02 Iniciar sesión</td><td>Pantalla de acceso (pestañas "Iniciar sesión" / "Crear cuenta"). Pruebas: <i>login inválido 401, registro duplicado 409, /me sin hash</i>.</td></tr>
+    <tr><td class="id">RF-04, RF-05</td><td>CU-03 Consultar espacios · CU-04 Ver disponibilidad</td><td>Vista "Espacios" con filtros y modal de franjas por colores. Pruebas: <i>filtros por tipo/capacidad, disponibilidad refleja reservas</i>.</td></tr>
+    <tr><td class="id">RF-06</td><td>CU-05 Reservar espacio</td><td>Selección de horas y confirmación. Pruebas: <i>sala → APROBADA, cruce → 409, contiguo permitido, validaciones 400</i>.</td></tr>
+    <tr><td class="id">RF-07, RF-08</td><td>CU-06 Mis reservas · CU-07 Cancelar</td><td>Vista "Mis reservas" (próximas e historial). Pruebas: <i>no cancelar ajenas 403, cancelar libera el horario</i>.</td></tr>
+    <tr><td class="id">RF-09</td><td>CU-08 Gestionar espacios</td><td>Vista "Gestión de espacios". Pruebas: <i>usuario normal 403, admin crea/edita/desactiva, nombre duplicado 409</i>.</td></tr>
+    <tr><td class="id">RF-10, RF-11</td><td>CU-09 Aprobar / rechazar</td><td>Vista "Solicitudes" con contador de pendientes. Pruebas: <i>laboratorio PENDIENTE → aprobado; rechazo exige motivo</i>.</td></tr>
+    <tr><td class="id">RF-12</td><td>CU-10 Estadísticas</td><td>Vista "Estadísticas" (indicadores y barras). Prueba: <i>solo administradores</i>.</td></tr>
+  </tbody>
+</table>
+
+<!-- ======================= VARIABLES DE CALIDAD ======================= -->
+<div style="break-inside: avoid">
+<h2>3. Variables de calidad (requisitos no funcionales)</h2>
+<p class="muted">Cada variable se enuncia como un requisito ("El sistema debe…") y se detalla como un <b>escenario de calidad</b>: la fuente genera un estímulo, el sistema da una respuesta y esta se comprueba con una medida.</p>
+
+<div class="rc seg">
+  <h4>RC-01 · Seguridad — Autenticación de la API <small>Requisito obligatorio del taller</small></h4>
+  <p class="stmt">El sistema debe exigir un token de acceso (JWT) válido en todas las rutas de la API, excepto registro, inicio de sesión y estado del servicio.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> cliente externo sin sesión</div><div><b>Estímulo:</b> petición a <code>/api/espacios</code> o <code>/api/reservas</code> sin token o con token inválido/expirado</div>
+    <div><b>Respuesta:</b> la petición se rechaza sin tocar datos</div><div><b>Medida:</b> 100 % de las rutas protegidas responden <b>401</b></div>
+  </div>
+  <div class="impl"><b>Implementación:</b> JSON Web Token (HS256, expira en 8 h) enviado en <code>Authorization: Bearer</code>; middleware <code>autenticar</code> en <code>src/middleware/auth.js</code>. Solo <code>login</code>, <code>register</code> y <code>health</code> son públicas.</div>
+</div>
+
+</div>
+
+<div class="rc seg">
+  <h4>RC-02 · Seguridad — Autorización por roles</h4>
+  <p class="stmt">El sistema debe restringir las funciones de administración a los usuarios con rol ADMIN.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> usuario autenticado con rol USUARIO</div><div><b>Estímulo:</b> intenta aprobar una reserva, crear un espacio o ver estadísticas</div>
+    <div><b>Respuesta:</b> acceso denegado</div><div><b>Medida:</b> responde <b>403</b> y no hay cambios en la base de datos</div>
+  </div>
+  <div class="impl"><b>Implementación:</b> middleware <code>autorizar(ROLES.ADMIN)</code>; además las reglas de propiedad están en el dominio (<code>Reserva.cancelar</code> verifica dueño o admin).</div>
+</div>
+
+<div class="rc seg">
+  <h4>RC-03 · Seguridad — Protección de credenciales</h4>
+  <p class="stmt">El sistema debe almacenar las contraseñas cifradas mediante un hash y nunca exponerlas en sus respuestas.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> atacante con acceso a la base de datos</div><div><b>Estímulo:</b> lectura de la tabla <code>usuarios</code></div>
+    <div><b>Respuesta:</b> las contraseñas no son legibles</div><div><b>Medida:</b> 0 contraseñas en texto plano; el hash nunca sale en la API</div>
+  </div>
+  <div class="impl"><b>Implementación:</b> hash <b>bcrypt</b> (10 rondas); <code>Usuario.toJSON()</code> excluye el hash; contraseñas de al menos 8 caracteres con letras y números; claves (<code>JWT_SECRET</code>, <code>DATABASE_URL</code>) solo en variables de entorno.</div>
+</div>
+
+<div class="rc seg">
+  <h4>RC-04 · Seguridad — Fuerza bruta y ataques web</h4>
+  <p class="stmt">El sistema debe limitar los intentos de inicio de sesión y protegerse contra inyección SQL y XSS.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> atacante automatizado</div><div><b>Estímulo:</b> muchos intentos de login, inyección SQL o XSS</div>
+    <div><b>Respuesta:</b> se limitan los intentos y se neutralizan los datos maliciosos</div><div><b>Medida:</b> más de 20 intentos en 15 min por IP → <b>429</b></div>
+  </div>
+  <div class="impl"><b>Implementación:</b> <code>express-rate-limit</code> en <code>/api/auth</code>; consultas SQL parametrizadas (<code>$1, $2…</code>); escape de HTML en la GUI; cabeceras de seguridad con <code>helmet</code> (CSP, X-Frame-Options, etc.).</div>
+</div>
+
+<div class="rc int">
+  <h4>RC-05 · Integridad de datos</h4>
+  <p class="stmt">El sistema debe impedir que existan dos reservas activas solapadas para el mismo espacio, incluso ante peticiones simultáneas.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> dos usuarios al mismo tiempo</div><div><b>Estímulo:</b> reservan el mismo espacio y horario simultáneamente</div>
+    <div><b>Respuesta:</b> solo una reserva se guarda</div><div><b>Medida:</b> 0 reservas solapadas en la base; la segunda recibe <b>409</b></div>
+  </div>
+  <div class="impl"><b>Implementación:</b> doble barrera: validación en <code>ReservaService</code> + restricción <code>EXCLUDE USING gist</code> en PostgreSQL sobre el rango de horas por espacio y fecha; restricciones <code>CHECK</code> de horario, estado, rol y capacidad.</div>
+</div>
+
+<div class="rc dis">
+  <h4>RC-06 · Disponibilidad</h4>
+  <p class="stmt">El sistema debe estar desplegado en la nube e informar el estado del servicio y de la base de datos.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> plataforma o usuario</div><div><b>Estímulo:</b> consulta del estado del servicio o aumento de tráfico</div>
+    <div><b>Respuesta:</b> informa el estado de la app y de la BD; escala automáticamente</div><div><b>Medida:</b> <code>/api/health</code> responde 200 si todo está bien y 503 si falla la BD</div>
+  </div>
+  <div class="impl"><b>Implementación:</b> endpoint <code>GET /api/health</code>; despliegue serverless en Vercel (las instancias se crean según la demanda) y PostgreSQL administrado en Neon.</div>
+</div>
+
+<div class="rc usa">
+  <h4>RC-07 · Usabilidad</h4>
+  <p class="stmt">El sistema debe permitir que un usuario nuevo realice una reserva sin capacitación previa, desde computador o celular.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> usuario nuevo, sin capacitación</div><div><b>Estímulo:</b> quiere reservar un espacio</div>
+    <div><b>Respuesta:</b> lo logra guiado por la interfaz</div><div><b>Medida:</b> primera reserva en menos de 1 minuto</div>
+  </div>
+  <div class="impl"><b>Implementación:</b> disponibilidad por franjas con colores (libre, ocupado, pendiente, pasado); selección de horas con clics; mensajes de error en español con el detalle de cada regla incumplida; diseño adaptable a celular y escritorio.</div>
+</div>
+
+<div class="rc man">
+  <h4>RC-08 · Mantenibilidad</h4>
+  <p class="stmt">El sistema debe estar organizado en capas, de forma que un cambio en una regla de negocio afecte a un solo módulo.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> desarrollador</div><div><b>Estímulo:</b> cambiar una regla de negocio o el motor de base de datos</div>
+    <div><b>Respuesta:</b> el cambio se hace en un solo módulo</div><div><b>Medida:</b> la regla se modifica en 1 archivo (<code>REGLAS</code> en <code>domain/Reserva.js</code>)</div>
+  </div>
+  <div class="impl"><b>Implementación:</b> arquitectura en capas (rutas → servicios → dominio → repositorios); patrones Repository, Service Layer, Factory, State e inyección de dependencias.</div>
+</div>
+
+<div class="rc man">
+  <h4>RC-09 · Testeabilidad</h4>
+  <p class="stmt">El sistema debe contar con pruebas automatizadas que verifiquen sus requisitos funcionales y de seguridad.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> desarrollador</div><div><b>Estímulo:</b> modificación del código</div>
+    <div><b>Respuesta:</b> las pruebas automáticas detectan regresiones</div><div><b>Medida:</b> 28 pruebas (unitarias y de integración) pasan con <code>npm test</code></div>
+  </div>
+  <div class="impl"><b>Implementación:</b> <code>node:test</code> + <code>supertest</code>; base de datos en memoria (<code>pg-mem</code>) y reloj fijo inyectado para pruebas que siempre dan el mismo resultado.</div>
+</div>
+
+<div class="rc ren">
+  <h4>RC-10 · Rendimiento</h4>
+  <p class="stmt">El sistema debe responder las consultas de disponibilidad en menos de 300 ms.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> usuarios concurrentes</div><div><b>Estímulo:</b> consulta de disponibilidad con muchas reservas registradas</div>
+    <div><b>Respuesta:</b> respuesta rápida</div><div><b>Medida:</b> menos de 300 ms por consulta (con la instancia ya iniciada)</div>
+  </div>
+  <div class="impl"><b>Implementación:</b> índices <code>(espacio_id, fecha)</code> y <code>(usuario_id)</code>; pool de conexiones reutilizado entre peticiones; la interfaz se sirve desde la CDN de Vercel.</div>
+</div>
+
+<div class="rc por">
+  <h4>RC-11 · Portabilidad y despliegue en la nube</h4>
+  <p class="stmt">El sistema debe poder desplegarse en otro proveedor de nube sin modificar su lógica de negocio.</p>
+  <div class="grid">
+    <div><b>Fuente:</b> equipo de operación</div><div><b>Estímulo:</b> desplegar en otro proveedor de nube</div>
+    <div><b>Respuesta:</b> se despliega sin cambiar la lógica</div><div><b>Medida:</b> solo cambian el punto de entrada y las variables de entorno</div>
+  </div>
+  <div class="impl"><b>Implementación:</b> configuración por variables de entorno; <code>vercel.json</code> (función serverless <code>api/index.js</code>) y alternativa <code>render.yaml</code> (servidor tradicional <code>src/server.js</code>) con el mismo código.</div>
+</div>
+
+<div style="break-inside: avoid">
+<h3>Resumen de variables de calidad</h3>
+<table class="t">
+  <thead><tr><th style="width:10%">ID</th><th style="width:26%">Atributo</th><th>Mecanismo principal</th><th style="width:22%">Verificación</th></tr></thead>
+  <tbody>
+    <tr><td class="id">RC-01</td><td>Seguridad: autenticación</td><td>JWT + middleware <code>autenticar</code></td><td>API sin token → 401</td></tr>
+    <tr><td class="id">RC-02</td><td>Seguridad: autorización</td><td>Roles ADMIN / USUARIO</td><td>Usuario aprueba → 403</td></tr>
+    <tr><td class="id">RC-03</td><td>Seguridad: credenciales</td><td>bcrypt, secretos en entorno</td><td><code>/me</code> sin hash</td></tr>
+    <tr><td class="id">RC-04</td><td>Seguridad: ataques</td><td>Rate limit, SQL parametrizado, helmet</td><td>Intentos excesivos → 429</td></tr>
+    <tr><td class="id">RC-05</td><td>Integridad</td><td>Validación + restricción EXCLUDE</td><td>Horario cruzado → 409</td></tr>
+    <tr><td class="id">RC-06</td><td>Disponibilidad</td><td>Health check, serverless, BD administrada</td><td><code>/api/health</code> → ok</td></tr>
+    <tr><td class="id">RC-07</td><td>Usabilidad</td><td>Franjas por colores, mensajes claros, adaptable</td><td>Demo en la GUI</td></tr>
+    <tr><td class="id">RC-08</td><td>Mantenibilidad</td><td>Capas y patrones de diseño</td><td>Revisión de código</td></tr>
+    <tr><td class="id">RC-09</td><td>Testeabilidad</td><td>28 pruebas automáticas</td><td><code>npm test</code></td></tr>
+    <tr><td class="id">RC-10</td><td>Rendimiento</td><td>Índices, pool, CDN</td><td>Tiempo de respuesta</td></tr>
+    <tr><td class="id">RC-11</td><td>Portabilidad</td><td>Variables de entorno, Vercel / Render</td><td>Despliegue en la nube</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="foot">ReservaUPTC · Electiva II · II-2026 · https://reservauptc.vercel.app</div>
+</body>
+</html>

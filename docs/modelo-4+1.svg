@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 1260" width="1580" height="1260" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5470"/>
+    </marker>
+    <style>
+      .t { font-size: 22px; font-weight: 700; fill: #fff; }
+      .q { font-size: 14px; fill: #fff; opacity: .9; }
+      .meta { font-size: 12.5px; fill: #4a5470; }
+      .meta b { font-weight: 700; }
+      .sub { font-size: 12px; font-weight: 700; fill: #1b2236; letter-spacing: .04em; }
+      .s { font-size: 12px; fill: #1b2236; }
+      .xs { font-size: 11px; fill: #4a5470; }
+      .c { text-anchor: middle; }
+      .ln { stroke: #4a5470; stroke-width: 1.4; fill: none; }
+      .dash { stroke-dasharray: 5 4; }
+      .box { fill: #fff; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <rect width="1580" height="1260" fill="#f5f6fa"/>
+
+  <!-- ============ Encabezado ============ -->
+  <text x="40" y="58" font-size="30" font-weight="800" fill="#1b2236">Modelo de 4+1 vistas — ReservaUPTC</text>
+  <text x="40" y="88" font-size="15" fill="#4a5470">Philippe Kruchten (1995): el mismo sistema descrito desde 4 ángulos, unidos por los escenarios de uso (+1)</text>
+  <g transform="translate(1250,40)">
+    <rect width="290" height="52" rx="10" fill="#1f2a44"/>
+    <rect x="12" y="12" width="28" height="28" rx="7" fill="#f5b400"/>
+    <text x="26" y="32" class="c" font-size="18" font-weight="800" fill="#1f2a44">R</text>
+    <text x="52" y="24" font-size="14" font-weight="700" fill="#fff">ReservaUPTC</text>
+    <text x="52" y="42" font-size="12" fill="#c9d1e6">Electiva II · II-2026</text>
+  </g>
+
+  <!-- ============ VISTA LÓGICA ============ -->
+  <g>
+    <rect x="40" y="120" width="500" height="440" rx="14" fill="#eef3ff" stroke="#2b55b5" stroke-width="1.5"/>
+    <path d="M54,120 h472 a14,14 0 0 1 14,14 v56 h-500 v-56 a14,14 0 0 1 14,-14z" fill="#2b55b5"/>
+    <text x="60" y="152" class="t">① Vista lógica</text>
+    <text x="60" y="176" class="q">¿Qué hace el sistema y en qué objetos se organiza?</text>
+    <text x="60" y="212" class="meta"><tspan font-weight="700">Para:</tspan> analistas y usuarios · <tspan font-weight="700">Diagramas:</tspan> clases, estados, E-R</text>
+    <text x="60" y="242" class="sub">EN RESERVAUPTC</text>
+
+    <!-- clases -->
+    <rect x="60" y="262" width="120" height="66" rx="6" class="box" stroke="#2b55b5"/>
+    <rect x="60" y="262" width="120" height="22" rx="6" fill="#2b55b5"/>
+    <text x="120" y="278" class="c" font-size="12.5" font-weight="700" fill="#fff">Usuario</text>
+    <text x="68" y="300" class="xs">nombre, email, rol</text>
+    <text x="68" y="318" class="xs">esAdmin()</text>
+
+    <rect x="210" y="262" width="160" height="104" rx="6" class="box" stroke="#2b55b5"/>
+    <rect x="210" y="262" width="160" height="22" rx="6" fill="#2b55b5"/>
+    <text x="290" y="278" class="c" font-size="12.5" font-weight="700" fill="#fff">Reserva</text>
+    <text x="218" y="300" class="xs">fecha, horaInicio, horaFin</text>
+    <text x="218" y="316" class="xs">estado, motivo</text>
+    <line x1="210" y1="324" x2="370" y2="324" stroke="#c7d3f0"/>
+    <text x="218" y="340" class="xs">crear() · seSolapaCon()</text>
+    <text x="218" y="356" class="xs">aprobar() · rechazar() · cancelar()</text>
+
+    <rect x="400" y="262" width="120" height="66" rx="6" class="box" stroke="#2b55b5"/>
+    <rect x="400" y="262" width="120" height="22" rx="6" fill="#2b55b5"/>
+    <text x="460" y="278" class="c" font-size="12.5" font-weight="700" fill="#fff">Espacio</text>
+    <text x="408" y="300" class="xs">tipo, capacidad</text>
+    <text x="408" y="318" class="xs">requiereAprobacion</text>
+
+    <line x1="180" y1="295" x2="210" y2="295" class="ln"/>
+    <text x="183" y="290" class="xs">1</text><text x="200" y="290" class="xs">*</text>
+    <line x1="370" y1="295" x2="400" y2="295" class="ln"/>
+    <text x="373" y="290" class="xs">*</text><text x="390" y="290" class="xs">1</text>
+
+    <!-- estados -->
+    <text x="60" y="398" class="xs" font-weight="700">Estados de una Reserva</text>
+    <rect x="60" y="440" width="120" height="32" rx="16" fill="#fff4dc" stroke="#a86700"/>
+    <text x="120" y="461" class="c" font-size="12" font-weight="700" fill="#a86700">PENDIENTE</text>
+    <rect x="245" y="408" width="120" height="32" rx="16" fill="#e5f5ee" stroke="#1f8a5b"/>
+    <text x="305" y="429" class="c" font-size="12" font-weight="700" fill="#1f8a5b">APROBADA</text>
+    <rect x="245" y="474" width="120" height="32" rx="16" fill="#fdecea" stroke="#c0392b"/>
+    <text x="305" y="495" class="c" font-size="12" font-weight="700" fill="#c0392b">RECHAZADA</text>
+    <rect x="410" y="440" width="115" height="32" rx="16" fill="#eef0f5" stroke="#7a839c"/>
+    <text x="467" y="461" class="c" font-size="12" font-weight="700" fill="#7a839c">CANCELADA</text>
+    <path d="M180,450 L245,426" class="ln" marker-end="url(#a)"/>
+    <path d="M180,462 L245,488" class="ln" marker-end="url(#a)"/>
+    <path d="M365,426 L410,450" class="ln" marker-end="url(#a)"/>
+    <path d="M120,472 C120,540 467,540 467,474" class="ln dash" marker-end="url(#a)"/>
+    <text x="294" y="550" class="c xs">cancelar() — dueño o admin, antes de iniciar</text>
+    <text x="196" y="425" class="xs">aprobar</text>
+    <text x="190" y="497" class="xs">rechazar</text>
+  </g>
+
+  <!-- ============ VISTA DE PROCESOS ============ -->
+  <g>
+    <rect x="40" y="590" width="500" height="440" rx="14" fill="#f4efff" stroke="#6b3fc2" stroke-width="1.5"/>
+    <path d="M54,590 h472 a14,14 0 0 1 14,14 v56 h-500 v-56 a14,14 0 0 1 14,-14z" fill="#6b3fc2"/>
+    <text x="60" y="622" class="t">② Vista de procesos</text>
+    <text x="60" y="646" class="q">¿Cómo se comporta mientras se ejecuta?</text>
+    <text x="60" y="682" class="meta"><tspan font-weight="700">Para:</tspan> integradores · <tspan font-weight="700">Diagramas:</tspan> secuencia, actividad</text>
+    <text x="60" y="712" class="sub">EN RESERVAUPTC — CREAR RESERVA</text>
+
+    <g font-size="11.5" font-weight="700" fill="#6b3fc2" text-anchor="middle">
+      <rect x="47" y="728" width="86" height="28" rx="6" class="box" stroke="#6b3fc2"/><text x="90" y="746">Navegador</text>
+      <rect x="147" y="728" width="86" height="28" rx="6" class="box" stroke="#6b3fc2"/><text x="190" y="746">auth JWT</text>
+      <rect x="241" y="728" width="98" height="28" rx="6" class="box" stroke="#6b3fc2"/><text x="290" y="746">ReservaService</text>
+      <rect x="347" y="728" width="86" height="28" rx="6" class="box" stroke="#6b3fc2"/><text x="390" y="746">Reserva</text>
+      <rect x="447" y="728" width="86" height="28" rx="6" class="box" stroke="#6b3fc2"/><text x="490" y="746">PostgreSQL</text>
+    </g>
+    <g stroke="#b9a6e3" stroke-dasharray="3 4">
+      <line x1="90" y1="756" x2="90" y2="978"/><line x1="190" y1="756" x2="190" y2="978"/>
+      <line x1="290" y1="756" x2="290" y2="978"/><line x1="390" y1="756" x2="390" y2="978"/>
+      <line x1="490" y1="756" x2="490" y2="978"/>
+    </g>
+    <line x1="90" y1="792" x2="188" y2="792" class="ln" marker-end="url(#a)"/>
+    <text x="140" y="786" class="c xs">POST /reservas</text>
+    <line x1="190" y1="824" x2="288" y2="824" class="ln" marker-end="url(#a)"/>
+    <text x="240" y="818" class="c xs">token válido</text>
+    <line x1="290" y1="856" x2="388" y2="856" class="ln" marker-end="url(#a)"/>
+    <text x="340" y="850" class="c xs">crear() valida</text>
+    <line x1="290" y1="888" x2="488" y2="888" class="ln" marker-end="url(#a)"/>
+    <text x="390" y="882" class="c xs">¿hay cruce de horario?</text>
+    <line x1="290" y1="920" x2="488" y2="920" class="ln" marker-end="url(#a)"/>
+    <text x="390" y="914" class="c xs">INSERT (restricción EXCLUDE)</text>
+    <line x1="290" y1="956" x2="92" y2="956" class="ln dash" marker-end="url(#a)"/>
+    <text x="200" y="950" class="c xs">201 creada · 409 si choca</text>
+    <text x="60" y="1008" class="xs">Concurrencia: Node.js asíncrono + pool de conexiones; la BD rechaza dos reservas simultáneas.</text>
+  </g>
+
+  <!-- ============ VISTA DE DESARROLLO ============ -->
+  <g>
+    <rect x="1040" y="120" width="500" height="440" rx="14" fill="#e8f6f7" stroke="#13777f" stroke-width="1.5"/>
+    <path d="M1054,120 h472 a14,14 0 0 1 14,14 v56 h-500 v-56 a14,14 0 0 1 14,-14z" fill="#13777f"/>
+    <text x="1060" y="152" class="t">③ Vista de desarrollo</text>
+    <text x="1060" y="176" class="q">¿Cómo está organizado el código?</text>
+    <text x="1060" y="212" class="meta"><tspan font-weight="700">Para:</tspan> programadores · <tspan font-weight="700">Diagramas:</tspan> paquetes, componentes</text>
+    <text x="1060" y="242" class="sub">EN RESERVAUPTC — CAPAS</text>
+
+    <g font-size="12">
+      <rect x="1065" y="256" width="450" height="38" rx="7" class="box" stroke="#13777f"/>
+      <text x="1080" y="280"><tspan font-weight="700" fill="#13777f">public/</tspan><tspan fill="#1b2236">  GUI: HTML + CSS + JavaScript (api.js, app.js)</tspan></text>
+      <rect x="1065" y="310" width="450" height="38" rx="7" class="box" stroke="#13777f"/>
+      <text x="1080" y="334"><tspan font-weight="700" fill="#13777f">routes/ + middleware/</tspan><tspan fill="#1b2236">  API REST, JWT, roles, errores</tspan></text>
+      <rect x="1065" y="364" width="450" height="38" rx="7" class="box" stroke="#13777f"/>
+      <text x="1080" y="388"><tspan font-weight="700" fill="#13777f">services/</tspan><tspan fill="#1b2236">  casos de uso (AuthService, ReservaService…)</tspan></text>
+      <rect x="1065" y="418" width="218" height="38" rx="7" class="box" stroke="#13777f"/>
+      <text x="1078" y="442"><tspan font-weight="700" fill="#13777f">domain/</tspan><tspan fill="#1b2236"> entidades y reglas</tspan></text>
+      <rect x="1297" y="418" width="218" height="38" rx="7" class="box" stroke="#13777f"/>
+      <text x="1310" y="442"><tspan font-weight="700" fill="#13777f">repositories/</tspan><tspan fill="#1b2236"> SQL</tspan></text>
+      <rect x="1065" y="472" width="218" height="38" rx="7" fill="#d4eef0" stroke="#13777f" stroke-dasharray="4 3"/>
+      <text x="1078" y="496"><tspan font-weight="700" fill="#13777f">tests/</tspan><tspan fill="#1b2236"> 28 pruebas</tspan></text>
+      <rect x="1297" y="472" width="218" height="38" rx="7" class="box" stroke="#13777f"/>
+      <text x="1310" y="496"><tspan font-weight="700" fill="#13777f">db/</tspan><tspan fill="#1b2236"> esquema, migración</tspan></text>
+    </g>
+    <line x1="1290" y1="294" x2="1290" y2="308" class="ln" marker-end="url(#a)"/>
+    <line x1="1290" y1="348" x2="1290" y2="362" class="ln" marker-end="url(#a)"/>
+    <line x1="1174" y1="402" x2="1174" y2="416" class="ln" marker-end="url(#a)"/>
+    <line x1="1406" y1="402" x2="1406" y2="416" class="ln" marker-end="url(#a)"/>
+    <line x1="1406" y1="456" x2="1406" y2="470" class="ln" marker-end="url(#a)"/>
+    <line x1="1297" y1="437" x2="1285" y2="437" class="ln" marker-end="url(#a)"/>
+    <text x="1060" y="538" class="xs"><tspan font-weight="700">Patrones:</tspan> Capas · Repository · Service Layer · Factory · State · Inyección de dependencias</text>
+  </g>
+
+  <!-- ============ VISTA FÍSICA ============ -->
+  <g>
+    <rect x="1040" y="590" width="500" height="440" rx="14" fill="#fff3e6" stroke="#b85c00" stroke-width="1.5"/>
+    <path d="M1054,590 h472 a14,14 0 0 1 14,14 v56 h-500 v-56 a14,14 0 0 1 14,-14z" fill="#b85c00"/>
+    <text x="1060" y="622" class="t">④ Vista física</text>
+    <text x="1060" y="646" class="q">¿En qué máquinas o servicios corre?</text>
+    <text x="1060" y="682" class="meta"><tspan font-weight="700">Para:</tspan> operación / despliegue · <tspan font-weight="700">Diagramas:</tspan> despliegue</text>
+    <text x="1060" y="712" class="sub">EN RESERVAUPTC — NUBE</text>
+
+    <!-- navegador -->
+    <rect x="1062" y="780" width="138" height="88" rx="8" class="box" stroke="#b85c00"/>
+    <rect x="1062" y="780" width="138" height="16" rx="8" fill="#b85c00"/>
+    <circle cx="1072" cy="788" r="3" fill="#fff"/><circle cx="1082" cy="788" r="3" fill="#fff"/>
+    <text x="1131" y="824" class="c" font-size="13" font-weight="700" fill="#1b2236">Navegador</text>
+    <text x="1131" y="844" class="c xs">PC o celular</text>
+
+    <!-- Vercel -->
+    <rect x="1248" y="730" width="270" height="178" rx="10" fill="#fff" stroke="#1b2236" stroke-width="1.5"/>
+    <path d="M1264,752 l9,-14 l9,14z" fill="#1b2236"/>
+    <text x="1290" y="751" font-size="13" font-weight="800" fill="#1b2236">Vercel</text>
+    <rect x="1262" y="764" width="242" height="54" rx="7" fill="#f5f6fa" stroke="#9aa3b8"/>
+    <text x="1274" y="786" font-size="12" font-weight="700" fill="#1b2236">CDN</text>
+    <text x="1274" y="805" class="xs">GUI estática (public/)</text>
+    <rect x="1262" y="830" width="242" height="66" rx="7" fill="#f5f6fa" stroke="#9aa3b8"/>
+    <text x="1274" y="852" font-size="12" font-weight="700" fill="#1b2236">Vercel Function (Node.js)</text>
+    <text x="1274" y="870" class="xs">api/index.js → Express</text>
+    <text x="1274" y="886" class="xs">API REST /api/* + JWT</text>
+
+    <!-- Neon -->
+    <path d="M1300,946 a83,12 0 0 1 166,0 v44 a83,12 0 0 1 -166,0z" fill="#e5f5ee" stroke="#1f8a5b" stroke-width="1.4"/>
+    <ellipse cx="1383" cy="946" rx="83" ry="12" fill="#d0efe0" stroke="#1f8a5b" stroke-width="1.4"/>
+    <text x="1383" y="978" class="c" font-size="12.5" font-weight="700" fill="#1f8a5b">Neon PostgreSQL</text>
+    <text x="1383" y="994" class="c xs">reservauptc-db</text>
+
+    <line x1="1200" y1="806" x2="1260" y2="791" class="ln" marker-end="url(#a)"/>
+    <line x1="1200" y1="846" x2="1260" y2="862" class="ln" marker-end="url(#a)"/>
+    <text x="1204" y="776" class="xs" font-weight="700">HTTPS</text>
+    <line x1="1383" y1="896" x2="1383" y2="932" class="ln" marker-end="url(#a)"/>
+    <text x="1390" y="920" class="xs">TLS · pool pg</text>
+    <text x="1062" y="1016" class="xs" font-weight="700" fill="#b85c00">reservauptc.vercel.app</text>
+  </g>
+
+  <!-- ============ +1 ESCENARIOS (centro) ============ -->
+  <g>
+    <rect x="570" y="120" width="440" height="910" rx="16" fill="#fffaeb" stroke="#f5b400" stroke-width="2.5"/>
+    <path d="M586,120 h408 a16,16 0 0 1 16,16 v54 h-440 v-54 a16,16 0 0 1 16,-16z" fill="#1f2a44"/>
+    <text x="590" y="152" class="t">+1 Escenarios <tspan fill="#f5b400">(casos de uso)</tspan></text>
+    <text x="590" y="176" class="q">¿Para qué sirve? Une y valida las 4 vistas</text>
+    <text x="590" y="212" class="meta"><tspan font-weight="700">Para:</tspan> todos · <tspan font-weight="700">Diagrama:</tspan> casos de uso</text>
+
+    <!-- actores -->
+    <g stroke="#1f2a44" stroke-width="2" fill="none">
+      <circle cx="612" cy="404" r="10"/><line x1="612" y1="414" x2="612" y2="442"/>
+      <line x1="596" y1="424" x2="628" y2="424"/><line x1="612" y1="442" x2="600" y2="462"/><line x1="612" y1="442" x2="624" y2="462"/>
+      <circle cx="968" cy="604" r="10"/><line x1="968" y1="614" x2="968" y2="642"/>
+      <line x1="952" y1="624" x2="984" y2="624"/><line x1="968" y1="642" x2="956" y2="662"/><line x1="968" y1="642" x2="980" y2="662"/>
+    </g>
+    <text x="612" y="480" class="c" font-size="12" font-weight="700" fill="#1b2236">Usuario</text>
+    <text x="968" y="680" class="c" font-size="12" font-weight="700" fill="#1b2236">Admin</text>
+
+    <!-- asociaciones -->
+    <g stroke="#c9b26a" stroke-width="1">
+      <line x1="626" y1="420" x2="684" y2="262"/><line x1="626" y1="420" x2="684" y2="310"/>
+      <line x1="626" y1="420" x2="684" y2="358"/><line x1="626" y1="420" x2="684" y2="406"/>
+      <line x1="626" y1="420" x2="684" y2="454"/><line x1="626" y1="420" x2="684" y2="502"/>
+      <line x1="626" y1="420" x2="684" y2="550"/>
+      <line x1="954" y1="620" x2="896" y2="310"/><line x1="954" y1="620" x2="896" y2="550"/>
+      <line x1="954" y1="620" x2="896" y2="598"/><line x1="954" y1="620" x2="896" y2="646"/>
+      <line x1="954" y1="620" x2="896" y2="694"/>
+    </g>
+
+    <!-- casos de uso -->
+    <g font-size="12" text-anchor="middle" fill="#1b2236">
+      <ellipse cx="790" cy="262" rx="108" ry="19" fill="#fff" stroke="#1f2a44"/><text x="790" y="266">CU-01 Registrarse</text>
+      <ellipse cx="790" cy="310" rx="108" ry="19" fill="#fff" stroke="#1f2a44"/><text x="790" y="314">CU-02 Iniciar sesión</text>
+      <ellipse cx="790" cy="358" rx="108" ry="19" fill="#fff" stroke="#1f2a44"/><text x="790" y="362">CU-03 Consultar espacios</text>
+      <ellipse cx="790" cy="406" rx="108" ry="19" fill="#fff" stroke="#1f2a44"/><text x="790" y="410">CU-04 Ver disponibilidad</text>
+      <ellipse cx="790" cy="454" rx="108" ry="19" fill="#f5b400" stroke="#1f2a44" stroke-width="1.6"/><text x="790" y="458" font-weight="700">CU-05 Reservar espacio</text>
+      <ellipse cx="790" cy="502" rx="108" ry="19" fill="#fff" stroke="#1f2a44"/><text x="790" y="506">CU-06 Mis reservas</text>
+      <ellipse cx="790" cy="550" rx="108" ry="19" fill="#fff" stroke="#1f2a44"/><text x="790" y="554">CU-07 Cancelar reserva</text>
+      <ellipse cx="790" cy="598" rx="108" ry="19" fill="#fff" stroke="#1f2a44"/><text x="790" y="602">CU-08 Gestionar espacios</text>
+      <ellipse cx="790" cy="646" rx="108" ry="19" fill="#fff" stroke="#1f2a44"/><text x="790" y="650">CU-09 Aprobar / rechazar</text>
+      <ellipse cx="790" cy="694" rx="108" ry="19" fill="#fff" stroke="#1f2a44"/><text x="790" y="698">CU-10 Estadísticas</text>
+    </g>
+    <path d="M840,437 C870,430 870,420 846,422" class="ln dash" marker-end="url(#a)"/>
+    <text x="872" y="433" class="xs">include</text>
+
+    <!-- escenarios de validación -->
+    <rect x="590" y="740" width="400" height="270" rx="10" fill="#fff" stroke="#e6d6a3"/>
+    <text x="608" y="768" class="sub">ESCENARIOS PARA VALIDAR EN LA GUI</text>
+    <g font-size="12.5" fill="#1b2236">
+      <circle cx="616" cy="796" r="10" fill="#1f2a44"/><text x="616" y="800" class="c" font-size="11" font-weight="700" fill="#f5b400">1</text>
+      <text x="636" y="800">Reservar una sala → queda <tspan font-weight="700" fill="#1f8a5b">APROBADA</tspan></text>
+      <circle cx="616" cy="832" r="10" fill="#1f2a44"/><text x="616" y="836" class="c" font-size="11" font-weight="700" fill="#f5b400">2</text>
+      <text x="636" y="836">Mismo horario otra vez → <tspan font-weight="700" fill="#c0392b">409 conflicto</tspan></text>
+      <circle cx="616" cy="868" r="10" fill="#1f2a44"/><text x="616" y="872" class="c" font-size="11" font-weight="700" fill="#f5b400">3</text>
+      <text x="636" y="872">Reservar laboratorio → queda <tspan font-weight="700" fill="#a86700">PENDIENTE</tspan></text>
+      <circle cx="616" cy="904" r="10" fill="#1f2a44"/><text x="616" y="908" class="c" font-size="11" font-weight="700" fill="#f5b400">4</text>
+      <text x="636" y="908">Admin aprueba o rechaza con motivo</text>
+      <circle cx="616" cy="940" r="10" fill="#1f2a44"/><text x="616" y="944" class="c" font-size="11" font-weight="700" fill="#f5b400">5</text>
+      <text x="636" y="944">Cancelar → el horario se libera</text>
+      <circle cx="616" cy="976" r="10" fill="#1f2a44"/><text x="616" y="980" class="c" font-size="11" font-weight="700" fill="#f5b400">6</text>
+      <text x="636" y="980">Llamar la API sin token → <tspan font-weight="700" fill="#c0392b">401</tspan></text>
+    </g>
+  </g>
+
+  <!-- conectores centro ↔ vistas -->
+  <g stroke="#f5b400" stroke-width="2.5" fill="#f5b400">
+    <line x1="545" y1="340" x2="565" y2="340"/><circle cx="545" cy="340" r="4"/>
+    <line x1="545" y1="810" x2="565" y2="810"/><circle cx="545" cy="810" r="4"/>
+    <line x1="1015" y1="340" x2="1035" y2="340"/><circle cx="1035" cy="340" r="4"/>
+    <line x1="1015" y1="810" x2="1035" y2="810"/><circle cx="1035" cy="810" r="4"/>
+  </g>
+
+  <!-- ============ Recorrido del escenario ============ -->
+  <rect x="40" y="1058" width="1500" height="180" rx="14" fill="#fff" stroke="#d9dde8"/>
+  <text x="60" y="1090" font-size="16" font-weight="800" fill="#1b2236">Un escenario recorre las 5 vistas: «Un estudiante reserva el Laboratorio de Redes» (CU-05)</text>
+
+  <g font-size="12.5" fill="#1b2236">
+    <rect x="60" y="1106" width="276" height="114" rx="10" fill="#fffaeb" stroke="#f5b400"/>
+    <text x="76" y="1130" font-size="13" font-weight="800" fill="#1f2a44">+1 Escenarios</text>
+    <text x="76" y="1154">Caso de uso CU-05: elige el</text>
+    <text x="76" y="1172">laboratorio, la fecha y las horas</text>
+    <text x="76" y="1190">en la GUI.</text>
+
+    <rect x="352" y="1106" width="276" height="114" rx="10" fill="#eef3ff" stroke="#2b55b5"/>
+    <text x="368" y="1130" font-size="13" font-weight="800" fill="#2b55b5">① Lógica</text>
+    <text x="368" y="1154">Se crea un objeto Reserva; como</text>
+    <text x="368" y="1172">el espacio requiere aprobación,</text>
+    <text x="368" y="1190">nace en estado PENDIENTE.</text>
+
+    <rect x="644" y="1106" width="276" height="114" rx="10" fill="#f4efff" stroke="#6b3fc2"/>
+    <text x="660" y="1130" font-size="13" font-weight="800" fill="#6b3fc2">② Procesos</text>
+    <text x="660" y="1154">Petición → verificación del JWT</text>
+    <text x="660" y="1172">→ ReservaService valida reglas</text>
+    <text x="660" y="1190">y cruces → INSERT en la BD.</text>
+
+    <rect x="936" y="1106" width="276" height="114" rx="10" fill="#e8f6f7" stroke="#13777f"/>
+    <text x="952" y="1130" font-size="13" font-weight="800" fill="#13777f">③ Desarrollo</text>
+    <text x="952" y="1154">Ese código vive en</text>
+    <text x="952" y="1172">domain/Reserva.js y</text>
+    <text x="952" y="1190">services/ReservaService.js.</text>
+
+    <rect x="1228" y="1106" width="296" height="114" rx="10" fill="#fff3e6" stroke="#b85c00"/>
+    <text x="1244" y="1130" font-size="13" font-weight="800" fill="#b85c00">④ Física</text>
+    <text x="1244" y="1154">Se ejecuta en una Vercel Function</text>
+    <text x="1244" y="1172">que guarda la reserva en</text>
+    <text x="1244" y="1190">Neon PostgreSQL.</text>
+  </g>
+  <g fill="#9aa3b8">
+    <path d="M339,1156 l10,7 l-10,7z"/><path d="M631,1156 l10,7 l-10,7z"/>
+    <path d="M923,1156 l10,7 l-10,7z"/><path d="M1215,1156 l10,7 l-10,7z"/>
+  </g>
+</svg>

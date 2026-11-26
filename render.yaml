@@ -1,0 +1,32 @@
+# Blueprint de Render: crea el servicio web y la base de datos PostgreSQL.
+# Render → New → Blueprint → seleccionar este repositorio.
+services:
+  - type: web
+    name: reservauptc
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: reservauptc-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@uptc.edu.co
+      - key: ADMIN_PASSWORD
+        sync: false # Render la pide al crear el Blueprint
+
+databases:
+  - name: reservauptc-db
+    plan: free
+    databaseName: reservauptc
+    user: reservauptc
